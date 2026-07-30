@@ -1,183 +1,169 @@
-# 📱 Second-Hand Electronics Trading Platform
+# Problem Statement
 
-> 🚧 **Project Status:** Under Development (Initial Stage)
+## 1. Title
 
-A full-stack marketplace platform for buying and selling second-hand electronic devices. The platform enables users to list products, negotiate prices, complete secure transactions, and receive AI-powered price recommendations based on product specifications and market demand.
-
-This project is being developed as a capstone project and follows a structured Git workflow with incremental feature development.
+Second-Hand Electronics Platform
 
 ---
 
-## 🎯 Problem Statement
+## 2. Domain
 
-Buying and selling second-hand electronics often involves challenges such as:
-
-* Fake or scam listings
-* Unfair pricing
-* Lack of secure negotiations
-* No intelligent price estimation
-* Poor transaction tracking
-
-This project aims to solve these problems by building a secure, intelligent, and user-friendly marketplace.
+E-Commerce / Marketplace
 
 ---
 
-# 🚀 Planned Features
+## 3. Who is the user? (2–3 user types, with roles)
 
-### 👤 User Management
+### Buyer
+- Browse available second-hand electronic products.
+- Search and filter products by category, brand, condition, and price.
+- Purchase products and track order status.
 
-* User Registration
-* Secure Login
-* JWT Authentication
-* Profile Management
+### Seller
+- Register and manage their profile.
+- List used electronic products for sale.
+- Update product details, pricing, and availability.
+- Manage incoming orders.
 
-### 📦 Product Marketplace
-
-* Add Product Listings
-* Edit & Delete Listings
-* Upload Product Images
-* Product Categories
-* Search & Filter
-
-### 🤝 Negotiation System
-
-* Buyer Price Offers
-* Seller Counter Offers
-* Offer Acceptance & Rejection
-* Negotiation History
-
-### 💳 Transaction Management
-
-* Transaction Tracking
-* Order Status
-* Purchase History
-* Seller History
-
-### 🤖 AI Features
-
-* AI-Based Price Prediction
-* Demand Analysis
-* Smart Price Suggestions
-
-### 🛡️ Security
-
-* Scam Listing Detection
-* Fake Product Prevention
-* Secure Authentication
-* User Data Protection
-
-### 📊 Admin Dashboard
-
-* User Management
-* Product Moderation
-* Report Handling
-* Marketplace Analytics
+### Admin
+- Manage users and product listings.
+- Verify and approve products before publishing.
+- Monitor transactions.
+- Remove fraudulent or inappropriate listings.
+- Generate reports and analytics.
 
 ---
 
-# 🛠️ Technology Stack
+## 4. What problem are we solving?
 
-| Layer           | Technology            |
-| --------------- | --------------------- |
-| Frontend        | React.js              |
-| Backend         | Spring Boot (Java)    |
-| Database        | MySQL                 |
-| Authentication  | JWT + Spring Security |
-| AI              | Python (Scikit-learn) |
-| Cloud           | Render / Railway      |
-| Image Storage   | Cloudinary            |
-| Version Control | Git & GitHub          |
+Many people own electronic devices such as laptops, smartphones, tablets, and accessories that they no longer use but still have resale value. Existing social media marketplaces often lack product verification, secure management, and organized listings, making it difficult for buyers to trust sellers.
+
+This platform provides a dedicated marketplace where verified sellers can list second-hand electronic products and buyers can easily search, compare, and purchase them. The system improves transparency through product approval, structured listings, and user account management.
 
 ---
 
-# 📂 Project Structure
+## 5. Proposed Solution
 
-```text
-second-hand-electronics-platform/
+The application will provide:
 
-├── frontend/
-├── backend/
-├── ai-model/
-├── docs/
-├── database/
-├── README.md
-└── .gitignore
-```
+- User Registration and Login
+- JWT-Based Authentication
+- Buyer and Seller Dashboards
+- Product Listing Management
+- Product Search and Filters
+- Category Management
+- Product Approval by Admin
+- Shopping Cart
+- Order Management
+- Wishlist
+- Product Reviews and Ratings
+- User Profile Management
+- Sales Dashboard
+- REST API Integration
+- Responsive User Interface
 
----
-
-# 📌 Development Roadmap
-
-* [x] Project Planning
-* [x] Git Repository Created
-* [x] Initial Documentation
-* [ ] Backend Setup
-* [ ] Frontend Setup
-* [ ] Database Design
-* [ ] User Authentication
-* [ ] Product Listing Module
-* [ ] Product Search & Filters
-* [ ] Negotiation System
-* [ ] Transaction Module
-* [ ] AI Price Prediction
-* [ ] Scam Detection
-* [ ] Admin Dashboard
-* [ ] Testing
-* [ ] Cloud Deployment
-* [ ] Final Documentation
+Future AI Enhancement:
+- AI-based product price recommendation.
+- AI-powered product recommendation system.
+- AI fraud detection for suspicious listings.
 
 ---
 
-# 📈 Current Progress
+## 6. Core Entities / Database Tables
 
-| Module           | Status        |
-| ---------------- | ------------- |
-| Planning         | ✅ Completed   |
-| Repository Setup | ✅ Completed   |
-| Documentation    | ✅ Completed   |
-| Backend          | ⏳ Not Started |
-| Frontend         | ⏳ Not Started |
-| Database         | ⏳ Not Started |
-| AI Model         | ⏳ Not Started |
-
----
-
-# 📝 Changelog
-
-## Version 0.1.0
-
-* Initial repository created
-* Project documentation added
-* Development roadmap prepared
+1. Users
+2. Roles
+3. Products
+4. Categories
+5. Orders
+6. Order_Items
+7. Reviews
+8. Wishlist
+9. Product_Images
+10. Payments
 
 ---
 
-# 🎯 Future Enhancements
+## 7. User Roles & Permissions
 
-* Mobile Application
-* Live Chat Between Buyer & Seller
-* Email Notifications
-* Recommendation System
-* Product Popularity Analytics
-* Real-Time Messaging
-* Online Payment Integration
+### Admin
+
+- Manage users.
+- Approve or reject product listings.
+- Manage product categories.
+- Monitor orders.
+- Remove fake listings.
+- View reports and analytics.
+
+### Seller
+
+- Add products.
+- Edit product details.
+- Delete products.
+- View received orders.
+- Update product availability.
+
+### Buyer
+
+- Register and login.
+- Browse products.
+- Search and filter products.
+- Add items to wishlist.
+- Place orders.
+- Write reviews and ratings.
+- Track order history.
 
 ---
 
-# 📄 License
+## 8. Success Criteria
 
-This project is licensed under the MIT License.
-
----
-
-# 👨‍💻 Author
-
-**Asath Ali**
-
-Electrical and Electronics Engineering Student
-
-Capstone Project
+- A new user should be able to register within one minute.
+- Sellers should successfully publish a product after admin approval.
+- Buyers should find products using search and filters within a few seconds.
+- Orders should be placed successfully without data loss.
+- Admin should manage users and products efficiently through the dashboard.
 
 ---
 
-⭐ This repository is under active development. New features, improvements, and documentation will be added throughout the development lifecycle.
+## 9. Out of Scope
+
+The following features are excluded from the initial version:
+
+- Online payment gateway integration
+- Live chat between buyers and sellers
+- Mobile application
+- Product delivery tracking
+- Auction/Bidding system
+- International shipping
+- Multi-language support
+
+---
+
+## 10. Chosen Track
+
+### Backend
+- Java 17
+- Spring Boot 3
+- Spring Security
+- JWT Authentication
+- Spring Data JPA
+- Hibernate
+
+### Frontend
+- React.js
+- Bootstrap / Tailwind CSS
+- Axios
+
+### Database
+- MySQL 8
+
+### API Documentation
+- Swagger (OpenAPI)
+
+### Deployment
+- Frontend: Vercel
+- Backend: Render
+- Database: Railway MySQL
+
+### Version Control
+- Git & GitHub
