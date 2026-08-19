@@ -1,169 +1,144 @@
-# Problem Statement
+# Second-Hand Electronics Platform
 
-## 1. Title
+Week-3 Java Full-Stack Capstone project.
 
-Second-Hand Electronics Platform
+## Project Structure
 
----
+```text
+Second-Hand-Electronics-Platform/
+├── backend/
+│   ├── pom.xml
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/shep/backend/
+│       │   │   ├── BackendApplication.java
+│       │   │   ├── config/
+│       │   │   ├── controller/
+│       │   │   ├── exception/
+│       │   │   ├── model/
+│       │   │   ├── repository/
+│       │   │   ├── security/
+│       │   │   └── service/
+│       │   └── resources/application.properties
+│       └── test/
+├── frontend/
+│   ├── package.json
+│   └── src/
+│       ├── App.jsx
+│       └── main.jsx
+├── docs/
+├── .gitignore
+└── README.md
+```
 
-## 2. Domain
+## Technology
 
-E-Commerce / Marketplace
-
----
-
-## 3. Who is the user? (2–3 user types, with roles)
-
-### Buyer
-- Browse available second-hand electronic products.
-- Search and filter products by category, brand, condition, and price.
-- Purchase products and track order status.
-
-### Seller
-- Register and manage their profile.
-- List used electronic products for sale.
-- Update product details, pricing, and availability.
-- Manage incoming orders.
-
-### Admin
-- Manage users and product listings.
-- Verify and approve products before publishing.
-- Monitor transactions.
-- Remove fraudulent or inappropriate listings.
-- Generate reports and analytics.
-
----
-
-## 4. What problem are we solving?
-
-Many people own electronic devices such as laptops, smartphones, tablets, and accessories that they no longer use but still have resale value. Existing social media marketplaces often lack product verification, secure management, and organized listings, making it difficult for buyers to trust sellers.
-
-This platform provides a dedicated marketplace where verified sellers can list second-hand electronic products and buyers can easily search, compare, and purchase them. The system improves transparency through product approval, structured listings, and user account management.
-
----
-
-## 5. Proposed Solution
-
-The application will provide:
-
-- User Registration and Login
-- JWT-Based Authentication
-- Buyer and Seller Dashboards
-- Product Listing Management
-- Product Search and Filters
-- Category Management
-- Product Approval by Admin
-- Shopping Cart
-- Order Management
-- Wishlist
-- Product Reviews and Ratings
-- User Profile Management
-- Sales Dashboard
-- REST API Integration
-- Responsive User Interface
-
-Future AI Enhancement:
-- AI-based product price recommendation.
-- AI-powered product recommendation system.
-- AI fraud detection for suspicious listings.
-
----
-
-## 6. Core Entities / Database Tables
-
-1. Users
-2. Roles
-3. Products
-4. Categories
-5. Orders
-6. Order_Items
-7. Reviews
-8. Wishlist
-9. Product_Images
-10. Payments
-
----
-
-## 7. User Roles & Permissions
-
-### Admin
-
-- Manage users.
-- Approve or reject product listings.
-- Manage product categories.
-- Monitor orders.
-- Remove fake listings.
-- View reports and analytics.
-
-### Seller
-
-- Add products.
-- Edit product details.
-- Delete products.
-- View received orders.
-- Update product availability.
-
-### Buyer
-
-- Register and login.
-- Browse products.
-- Search and filter products.
-- Add items to wishlist.
-- Place orders.
-- Write reviews and ratings.
-- Track order history.
-
----
-
-## 8. Success Criteria
-
-- A new user should be able to register within one minute.
-- Sellers should successfully publish a product after admin approval.
-- Buyers should find products using search and filters within a few seconds.
-- Orders should be placed successfully without data loss.
-- Admin should manage users and products efficiently through the dashboard.
-
----
-
-## 9. Out of Scope
-
-The following features are excluded from the initial version:
-
-- Online payment gateway integration
-- Live chat between buyers and sellers
-- Mobile application
-- Product delivery tracking
-- Auction/Bidding system
-- International shipping
-- Multi-language support
-
----
-
-## 10. Chosen Track
-
-### Backend
 - Java 17
-- Spring Boot 3
-- Spring Security
-- JWT Authentication
+- Spring Boot 3.4.7
 - Spring Data JPA
 - Hibernate
-
-### Frontend
-- React.js
-- Bootstrap / Tailwind CSS
+- H2 local database for Week 3
+- MySQL connector included for the future MySQL milestone
+- React
+- Vite
+- Bootstrap
 - Axios
 
-### Database
-- MySQL 8
+## Backend
 
-### API Documentation
-- Swagger (OpenAPI)
+Open PowerShell:
 
-### Deployment
-- Frontend: Vercel
-- Backend: Render
-- Database: Railway MySQL
+```powershell
+cd backend
+mvn clean
+mvn spring-boot:run
+```
 
-### Version Control
-- Git & GitHub
+Backend:
+
+```text
+http://localhost:8080
+```
+
+Products API:
+
+```text
+GET    http://localhost:8080/api/products
+GET    http://localhost:8080/api/products/{id}
+POST   http://localhost:8080/api/products
+PUT    http://localhost:8080/api/products/{id}
+DELETE http://localhost:8080/api/products/{id}
+```
+
+H2 console:
+
+```text
+http://localhost:8080/h2-console
+```
+
+Use:
+
+```text
+JDBC URL: jdbc:h2:file:./data/secondhanddb
+User: sa
+Password: (empty)
+```
+
+## Frontend
+
+Open a second PowerShell window:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend:
+
+```text
+http://localhost:5173
+```
+
+## Sample POST
+
+```json
+{
+  "name": "Samsung Galaxy S22",
+  "description": "Used phone in good condition",
+  "price": 22000,
+  "condition": "Used"
+}
+```
+
+## Important
+
+There is only **one Spring Boot entry point**:
+
+```text
+com.shep.backend.BackendApplication
+```
+
+The old duplicate `com.secondhand.SecondHandApplication` structure was removed.
+
+## Suggested Git Commits
+
+```text
+fix(backend): remove duplicate spring boot application
+feat(backend): add jpa product crud api
+feat(frontend): connect product api
+docs(readme): update week 3 structure
+```
+
+## Future Milestones
+
+- MySQL production database
+- User registration and login
+- JWT authentication
+- Product image upload
+- Search and filtering
+- Cart and orders
+- Reviews
+- JUnit tests
+- GitHub Actions
+- Deployment
